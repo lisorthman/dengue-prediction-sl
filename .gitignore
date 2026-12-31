@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+
+# Dengue cases 2010-2020: "© Original Authors", not to be published without permission
+data/raw/Dengue_Data*
+
+# Weather archive (re-download from Kaggle)
+data/raw/archive/
+
+# Processed data stays local for now
+data/processed/
