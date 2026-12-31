@@ -165,6 +165,9 @@ def build(cases: pd.DataFrame, monthly: pd.DataFrame, places: pd.DataFrame,
     df = add_lag_features(df)
     # Keep only months that have a case count (the target).
     df = df[df["cases"].notna()]
+    df["cases"] = df["cases"].astype(int)
+    lagged_weather = [c for c in df.columns if c.split("_lag")[0] in WEATHER_COLUMNS]
+    df[lagged_weather + ["cases_mean_last3"]] = df[lagged_weather + ["cases_mean_last3"]].round(2)
     df = df.merge(places, on="district").merge(provinces, on="district")
     front = ["district", "province", "year", "month", "latitude", "longitude", "elevation", "cases"]
     df = df[front + [c for c in df.columns if c not in front]]
@@ -196,6 +199,7 @@ def main() -> None:
           "with no weather (replaced by archive weather)")
     provinces = raw_open.assign(district=raw_open["District"].map(clean_name))[
         ["district", "Province"]].drop_duplicates().rename(columns={"Province": "province"})
+    provinces["province"] = provinces["province"].str.title()  # "North central" -> "North Central"
 
     open_cases = load_open_cases()
     open_df = build(open_cases, monthly, places, provinces)
