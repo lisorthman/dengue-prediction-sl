@@ -11,5 +11,7 @@ data/raw/Dengue_Data*
 # Weather archive (re-download from Kaggle)
 data/raw/archive/
 
-# Processed data stays local for now
-data/processed/
+# Processed data: only the open-licence file is committed; the 2010-2021 file
+# includes the restricted dengue data and stays local
+data/processed/*
+!data/processed/dengue_monthly_open_2019_2021.csv

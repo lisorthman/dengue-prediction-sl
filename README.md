@@ -63,7 +63,8 @@ From the project folder:
 python src/prepare_data.py
 ```
 
-This writes to `data/processed/` (kept out of git):
+This writes to `data/processed/`. Only the open file is committed to this
+repository; the full file stays local:
 
 | File | Rows | Notes |
 |---|---|---|
