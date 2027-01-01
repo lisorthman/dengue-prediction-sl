@@ -64,8 +64,8 @@ def clean_name(name: str) -> str:
 
 def load_open_cases() -> pd.DataFrame:
     """2019-2021 cases. The file's own weather columns are dropped: they are
-    averaged over 4-week periods, not calendar months, and humidity has no
-    source for other years. Weather comes from the daily archive instead."""
+    do not match calendar-month averages calculated from the daily weather,
+    and humidity has no source for other years. Weather comes from the daily archive instead."""
     df = pd.read_csv(OPEN_CASES)
     df["district"] = df["District"].map(clean_name)
     df = df.rename(columns={"Year": "year", "Month": "month", "Cases": "cases"})
