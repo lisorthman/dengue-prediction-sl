@@ -179,7 +179,7 @@ def save_charts(test: pd.DataFrame, predictions: dict, importance: pd.Series, ye
     fig, ax = plt.subplots(figsize=(7, 0.32 * len(imp) + 1))
     ax.barh(imp.index, imp.values, color="#2a6f97")
     ax.set_xlabel("Importance (% of total)")
-    ax.set_title("CatBoost feature importance")
+    ax.set_title("CatBoost feature importance\n(what drives the change from last month's cases)")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
     fig.savefig(REPORTS / "feature_importance.png", dpi=150)
