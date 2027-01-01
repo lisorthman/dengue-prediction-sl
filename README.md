@@ -91,9 +91,15 @@ months of case history: April 2019 to December 2020, 525 rows), tests on the
 
 The target is `log1p(cases)`; scores are in real case counts. CatBoost is
 tuned with forward-in-time folds inside 2019–2020 (fit on earlier months,
-validate on each of the last three quarters of 2020); 2021 is used only for
-the final scores. Features are defined once in `src/features.py` and shared
-with the app.
+validate on each of the last three quarters of 2020). Features are defined
+once in `src/features.py` and shared with the app.
+
+**How 2021 was used.** 2021 was never used to fit a model or to choose its
+settings, but it was scored twice. The first version of CatBoost, which
+predicted the case level directly, scored MAE 53.7, RMSE 124.3 and R² 0.806 on
+2021. The final version, which starts from last month's cases and learns the
+change, was then chosen because it did better on the 2020 validation folds
+(MAE 25.5 vs 36.1), not because of its 2021 score.
 
 ### Results on 2021
 
@@ -110,6 +116,15 @@ outbreak from October to December (national cases rising from about 1,400 to
 
 ![Actual vs predicted](reports/actual_vs_predicted.png)
 ![Monthly totals in 2021](reports/monthly_totals.png)
+
+### Feature importance
+
+CatBoost starts every prediction from last month's cases, so its feature
+importance shows what drives the **change** from last month, not the level of
+cases. Last month's rain days and rainfall and the time of year matter most;
+last month's cases score lower because they are already the starting point.
+
+![Feature importance](reports/feature_importance.png)
 
 ## Run the app
 
