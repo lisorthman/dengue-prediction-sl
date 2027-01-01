@@ -1,0 +1,4 @@
+Model,MAE,RMSE,R2
+Same as last month,52.767,139.201,0.757
+Linear Regression,51.076,130.827,0.785
+CatBoost,53.352,131.831,0.782
