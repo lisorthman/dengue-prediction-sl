@@ -72,3 +72,53 @@ This writes to `data/processed/` (kept out of git):
 
 The script prints the row counts, missing values and how well the two dengue
 sources agree, and stops with an error if any district or month is missing.
+
+## Train the models
+
+```bash
+python src/train.py
+```
+
+Uses `data/processed/dengue_monthly_open_2019_2021.csv` by default; pass
+`--data` to use another processed file. It trains on 2019–2020 (rows with 3
+months of case history: April 2019 to December 2020, 525 rows), tests on the
+300 district-months of 2021, and writes:
+
+- `models/`: the CatBoost model, its settings and the typical weather used by the app
+- `reports/`: results table, CatBoost tuning table, feature importance, test
+  predictions and charts
+
+The target is `log1p(cases)`; scores are in real case counts. CatBoost is
+tuned with forward-in-time folds inside 2019–2020 (fit on earlier months,
+validate on each of the last three quarters of 2020); 2021 is used only for
+the final scores. Features are defined once in `src/features.py` and shared
+with the app.
+
+### Results on 2021
+
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Same as last month | 52.8 | 139.2 | 0.757 |
+| Linear Regression | 51.1 | 130.8 | 0.785 |
+| CatBoost | 53.4 | 131.8 | 0.782 |
+
+All three models are close. CatBoost clearly beat "same as last month" during
+tuning (validation MAE 25.5 vs 30.8), but not on 2021, when an unusual
+outbreak from October to December (national cases rising from about 1,400 to
+8,100 a month) was missed by every model.
+
+![Actual vs predicted](reports/actual_vs_predicted.png)
+![Monthly totals in 2021](reports/monthly_totals.png)
+
+## Run the app
+
+```bash
+streamlit run app.py
+```
+
+It opens at http://localhost:8501. Choose a district and the month to predict,
+enter the last three months' reported cases, and optionally adjust the weather
+(prefilled with the district's typical values). The app shows the predicted
+cases, the change from last month and a chart.
+
+Student project: not for medical or public health decisions.
